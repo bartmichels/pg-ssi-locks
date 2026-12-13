@@ -1,8 +1,8 @@
 module
 
-public import PgSsiKeys.Acquisition
+public import PgSsiLocks.Acquisition
 
-namespace PgSsiKeys
+namespace PgSsiLocks
 
 namespace LockMode
 
@@ -75,4 +75,4 @@ namespace Transaction
 
 end Transaction
 
-end PgSsiKeys
+end PgSsiLocks

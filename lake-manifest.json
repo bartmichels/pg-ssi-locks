@@ -1,6 +1,6 @@
 {"version": "1.3.0",
  "packagesDir": ".lake/packages",
  "packages": [],
- "name": "«pg-ssi-keys»",
+ "name": "«pg-ssi-locks»",
  "lakeDir": ".lake",
  "fixedToolchain": false}

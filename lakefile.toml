@@ -1,8 +1,8 @@
-name = "pg-ssi-keys"
-defaultTargets = ["PgSsiKeys", "PgSsiKeysTests"]
+name = "pg-ssi-locks"
+defaultTargets = ["PgSsiLocks", "PgSsiLocksTests"]
 
 [[lean_lib]]
-name = "PgSsiKeys"
+name = "PgSsiLocks"
 
 [[lean_lib]]
-name = "PgSsiKeysTests"
+name = "PgSsiLocksTests"

@@ -1,8 +1,8 @@
 module
 
-public import PgSsiKeys.Locks
+public import PgSsiLocks.Locks
 
-namespace PgSsiKeys
+namespace PgSsiLocks
 
 namespace LockMode
 
@@ -95,4 +95,4 @@ public theorem differentRelationsNeverOverlap (database leftRelation rightRelati
 
 end LockTag
 
-end PgSsiKeys
+end PgSsiLocks

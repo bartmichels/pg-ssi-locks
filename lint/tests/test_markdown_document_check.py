@@ -1,6 +1,6 @@
 import unittest
 
-from tools.markdown_document_check import find_banned_document_paths
+from lint.tools.markdown_document_check import find_banned_document_paths
 
 
 class MarkdownPathDetection(unittest.TestCase):

@@ -1,6 +1,6 @@
 import unittest
 
-from tools.hash_comment_check import find_hash_comment_violations
+from lint.tools.hash_comment_check import find_hash_comment_violations
 
 
 class WholeLineCommentDetection(unittest.TestCase):

@@ -1,6 +1,6 @@
 import unittest
 
-from tools.lean_comment_check import find_lean_comment_violations
+from lint.tools.lean_comment_check import find_lean_comment_violations
 
 
 class LineCommentDetection(unittest.TestCase):

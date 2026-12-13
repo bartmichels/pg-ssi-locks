@@ -14,24 +14,24 @@ jobs:
         run: npm install --global @ast-grep/cli
 
       - name: check-no-markdown
-        run: python3 tools/markdown_document_check.py
+        run: python3 lint/tools/markdown_document_check.py
 
       - name: check-no-lean-comments
-        run: python3 tools/lean_comment_check.py
+        run: python3 lint/tools/lean_comment_check.py
 
       - name: check-lean-modules
-        run: python3 tools/lean_module_check.py
+        run: python3 lint/tools/lean_module_check.py
 
       - name: check-no-tooling-comments
-        run: ast-grep scan --config sgconfig.yml --no-ignore hidden --error
+        run: ast-grep scan --config lint/sgconfig.yml --no-ignore hidden --error
 
       - name: check-no-hash-comments
-        run: python3 tools/hash_comment_check.py
+        run: python3 lint/tools/hash_comment_check.py
 
       - name: run-tests
         run: |
-          ast-grep test --config sgconfig.yml
-          python3 -m unittest discover --start-directory tests --top-level-directory .
+          ast-grep test --config lint/sgconfig.yml
+          python3 -m unittest discover --start-directory lint/tests --top-level-directory .
 
       - name: install-lean-toolchain
         run: curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none && echo "$HOME/.elan/bin" >> $GITHUB_PATH

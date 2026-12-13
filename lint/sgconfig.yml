@@ -4,6 +4,4 @@ testConfigs:
   - testDir: ast-grep-rule-tests
 languageGlobs:
   bash:
-    - pre-commit
-    - pre-push
     - "*.bash"

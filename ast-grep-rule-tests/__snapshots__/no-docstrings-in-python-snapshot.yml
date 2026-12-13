@@ -1,0 +1,12 @@
+id: no-docstrings-in-python
+snapshots:
+  "\"\"\"explanation\"\"\"":
+    labels:
+    - source: "\"\"\"explanation\"\"\""
+      style: primary
+      start: 0
+      end: 17
+    - source: "\"\"\"explanation\"\"\""
+      style: secondary
+      start: 0
+      end: 17

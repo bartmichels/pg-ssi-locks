@@ -1,0 +1,6 @@
+id: no-comments-in-python
+valid:
+  - '#!/usr/bin/env python3'
+  - 'name = "value"'
+invalid:
+  - '# explanation'

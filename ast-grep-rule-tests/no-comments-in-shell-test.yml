@@ -1,0 +1,6 @@
+id: no-comments-in-shell
+valid:
+  - '#!/bin/bash'
+  - 'echo hello'
+invalid:
+  - '# explanation'

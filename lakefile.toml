@@ -1,0 +1,8 @@
+name = "pg-ssi-keys"
+defaultTargets = ["PgSsiKeys", "PgSsiKeysTests"]
+
+[[lean_lib]]
+name = "PgSsiKeys"
+
+[[lean_lib]]
+name = "PgSsiKeysTests"

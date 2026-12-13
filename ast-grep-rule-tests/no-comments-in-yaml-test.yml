@@ -1,0 +1,5 @@
+id: no-comments-in-yaml
+valid:
+  - 'name: value'
+invalid:
+  - '# explanation'

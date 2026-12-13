@@ -1,0 +1,8 @@
+id: no-comments-in-shell
+snapshots:
+  "# explanation":
+    labels:
+    - source: "# explanation"
+      style: primary
+      start: 0
+      end: 13

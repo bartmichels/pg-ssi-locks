@@ -1,0 +1,5 @@
+id: no-docstrings-in-python
+valid:
+  - 'name = "value"'
+invalid:
+  - '"""explanation"""'

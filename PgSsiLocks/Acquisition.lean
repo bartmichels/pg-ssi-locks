@@ -1,8 +1,8 @@
 module
 
-public import PgSsiKeys.Locks
+public import PgSsiLocks.Locks
 
-namespace PgSsiKeys
+namespace PgSsiLocks
 
 public inductive Acquisition where
   | heavyweight (tag : LockTag) (mode : LockMode)
@@ -58,4 +58,4 @@ namespace Transaction
 
 end Transaction
 
-end PgSsiKeys
+end PgSsiLocks

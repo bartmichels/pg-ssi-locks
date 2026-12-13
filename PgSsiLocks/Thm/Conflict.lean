@@ -1,9 +1,9 @@
 module
 
-public import PgSsiKeys.Conflict
-public import PgSsiKeys.Thm.Locks
+public import PgSsiLocks.Conflict
+public import PgSsiLocks.Thm.Locks
 
-namespace PgSsiKeys
+namespace PgSsiLocks
 
 namespace LockMode
 
@@ -100,4 +100,4 @@ public theorem emptyTransactionConflictsWithNothing (other : Transaction) :
 
 end Transaction
 
-end PgSsiKeys
+end PgSsiLocks

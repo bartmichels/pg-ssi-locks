@@ -1,6 +1,6 @@
 module
 
-namespace PgSsiKeys
+namespace PgSsiLocks
 
 public inductive LockMode where
   | AccessShareLock
@@ -82,4 +82,4 @@ namespace LockTag
 
 end LockTag
 
-end PgSsiKeys
+end PgSsiLocks

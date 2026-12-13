@@ -1,9 +1,9 @@
 module
 
-import PgSsiKeys
-meta import PgSsiKeys
+import PgSsiLocks
+meta import PgSsiLocks
 
-namespace PgSsiKeys
+namespace PgSsiLocks
 namespace TransactionTests
 
 open Transaction
@@ -95,4 +95,4 @@ def transactionSamples : List Transaction :=
 #guard transactionSamples.all fun other => !conflictsWith [] other
 
 end TransactionTests
-end PgSsiKeys
+end PgSsiLocks

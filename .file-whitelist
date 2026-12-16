@@ -3,7 +3,6 @@ PgSsiLocksTests.lean
 lakefile.toml
 lake-manifest.json
 lean-toolchain
-justfile
 .file-whitelist
 .gitignore
 PgSsiLocks/

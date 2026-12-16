@@ -11,7 +11,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: check-file-structure
-        uses: bartmichels/file-whitelist@v0.0.2
+        uses: bartmichels/file-whitelist@v1.0.0
 
       - name: check-no-comments
         uses: bartmichels/no-comment@v0.0.3

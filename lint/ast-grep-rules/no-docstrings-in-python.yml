@@ -1,9 +1,0 @@
-id: no-docstrings-in-python
-language: python
-severity: error
-message: Docstrings are banned in this project; name the thing instead
-rule:
-  all:
-    - kind: expression_statement
-    - has:
-        kind: string

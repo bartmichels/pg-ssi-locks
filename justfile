@@ -1,22 +1,21 @@
-check: check-no-markdown check-no-lean-comments check-lean-modules check-no-tooling-comments check-no-hash-comments test build
+check: check-lean-modules check-no-comments test build
 
-check-no-markdown:
-    python3 lint/tools/markdown_document_check.py
-
-check-no-lean-comments:
-    python3 lint/tools/lean_comment_check.py
+fetch-tools:
+    @mkdir -p "$HOME/.cache/lean-project-tools"
+    @test -d "$HOME/.cache/lean-project-tools"/no-comment-v0.0.3 || git clone --quiet --depth 1 --branch v0.0.3 https://github.com/bartmichels/no-comment.git "$HOME/.cache/lean-project-tools"/no-comment-v0.0.3
+    @test -d "$HOME/.cache/lean-project-tools"/file-whitelist-v0.0.2 || git clone --quiet --depth 1 --branch v0.0.2 https://github.com/bartmichels/file-whitelist.git "$HOME/.cache/lean-project-tools"/file-whitelist-v0.0.2
 
 check-lean-modules:
     python3 lint/tools/lean_module_check.py
 
-check-no-tooling-comments:
-    ast-grep scan --config lint/sgconfig.yml --no-ignore hidden --error
+check-no-comments: fetch-tools
+    "$HOME/.cache/lean-project-tools"/no-comment-v0.0.3/check.sh --allow .file-whitelist
 
-check-no-hash-comments:
-    python3 lint/tools/hash_comment_check.py
+check-file-structure: fetch-tools clean
+    go build -C "$HOME/.cache/lean-project-tools"/file-whitelist-v0.0.2 -o "$HOME/.cache/lean-project-tools"/file-whitelist-binary .
+    "$HOME/.cache/lean-project-tools"/file-whitelist-binary --root .
 
 test:
-    ast-grep test --config lint/sgconfig.yml
     python3 -m unittest discover --start-directory lint/tests --top-level-directory .
 
 build:
@@ -24,4 +23,3 @@ build:
 
 clean:
     lake clean
-

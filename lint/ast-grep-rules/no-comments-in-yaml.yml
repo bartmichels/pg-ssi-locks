@@ -1,6 +1,0 @@
-id: no-comments-in-yaml
-language: yaml
-severity: error
-message: Comments are banned in this project; name the thing instead
-rule:
-  kind: comment

@@ -5,33 +5,24 @@ on:
   pull_request:
 
 jobs:
-  enforce-project-rules:
+  enforce:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: install-ast-grep
-        run: npm install --global @ast-grep/cli
+      - name: check-file-structure
+        uses: bartmichels/file-whitelist@v0.0.2
 
-      - name: check-no-markdown
-        run: python3 lint/tools/markdown_document_check.py
-
-      - name: check-no-lean-comments
-        run: python3 lint/tools/lean_comment_check.py
+      - name: check-no-comments
+        uses: bartmichels/no-comment@v0.0.3
+        with:
+          allow: .file-whitelist
 
       - name: check-lean-modules
         run: python3 lint/tools/lean_module_check.py
 
-      - name: check-no-tooling-comments
-        run: ast-grep scan --config lint/sgconfig.yml --no-ignore hidden --error
-
-      - name: check-no-hash-comments
-        run: python3 lint/tools/hash_comment_check.py
-
-      - name: run-tests
-        run: |
-          ast-grep test --config lint/sgconfig.yml
-          python3 -m unittest discover --start-directory lint/tests --top-level-directory .
+      - name: run-unit-tests
+        run: python3 -m unittest discover --start-directory lint/tests --top-level-directory .
 
       - name: install-lean-toolchain
         run: curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none && echo "$HOME/.elan/bin" >> $GITHUB_PATH
